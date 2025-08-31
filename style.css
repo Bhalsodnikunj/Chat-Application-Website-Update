@@ -1,0 +1,218 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  overflow: hidden; /* Prevent scrolling */
+}
+
+/* App Container (Full Screen) */
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #2c3e50;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+#room-list {
+  list-style: none;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.room {
+  padding: 10px;
+  margin: 5px 0;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.room:hover,
+.room.active {
+  background: #34495e;
+}
+
+.create-room {
+  display: flex;
+  margin-top: 15px;
+}
+
+.create-room input,
+.create-room button {
+  padding: 8px;
+}
+
+.create-room input {
+  flex: 1;
+}
+
+/* Chat Container */
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  height: 100%;
+}
+
+.chat-header {
+  background: #3498db;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.chat-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.chat-header input {
+  padding: 5px;
+  border-radius: 4px;
+  border: none;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #ecf0f1;
+}
+
+.message {
+  margin-bottom: 12px;
+}
+
+.message strong {
+  color: #2c3e50;
+}
+
+.timestamp {
+  font-size: 0.8em;
+  color: gray;
+  margin-left: 5px;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  background: #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+}
+
+.chat-input button {
+  margin-left: 8px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  background: #2980b9;
+}
+
+/* Hamburger Menu Button */
+.menu-btn {
+  display: none;
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+/* ------------------- */
+/* Responsive Design   */
+/* ------------------- */
+@media (max-width: 900px) {
+  .app-container {
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Sidebar hidden by default on mobile */
+  .sidebar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    transform: translateX(-100%);
+    z-index: 10;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+
+  .chat-header {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .chat-header input {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .chat-header h2 {
+    font-size: 16px;
+  }
+
+  .chat-input input {
+    padding: 8px;
+  }
+
+  .chat-input button {
+    padding: 8px 12px;
+  }
+}

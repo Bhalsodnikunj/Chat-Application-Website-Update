@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Application</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar with Rooms -->
+    <aside class="sidebar" id="sidebar">
+      <h2>Chat Rooms</h2>
+      <ul id="room-list">
+        <li class="room active" data-room="general"># General</li>
+        <li class="room" data-room="tech"># Tech</li>
+        <li class="room" data-room="random"># Random</li>
+      </ul>
+      <div class="create-room">
+        <input type="text" id="new-room" placeholder="New room..." />
+        <button id="add-room">+</button>
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <main class="chat-container">
+      <header class="chat-header">
+        <!-- Hamburger menu -->
+        <button id="menu-toggle" class="menu-btn">☰</button>
+
+        <h2 id="room-name"># General</h2>
+        <div class="user-info">
+          <input type="text" id="username" placeholder="Enter username" />
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <form id="chat-form" class="chat-input">
+        <input
+          type="text"
+          id="message"
+          placeholder="Type a message..."
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
